@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="sr-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statistika je kurva</title>
+<meta name="claude:search" content="Interaktivna stranica koja istim, tačnim rezultatima izbora u Srbiji 2007–2026. crta sve bezobraznije grafikone. Svaki ima prekidač između lažne i poštene slike i objašnjenje trika. Na kraju je mašina koja od bilo koja dva izbora pravi pobedu, poraz ili nerešeno. How to lie with statistics, misleading charts.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#16110f;--paper:#fff;--P:#c94f14;--L:#2a78d6;--g:#ccd2d9;--mut:#5a5552;--bad:#d4141c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:900;line-height:.98;margin:0;text-wrap:balance}
+h1{font-size:clamp(58px,15vw,150px)}h2{font-size:clamp(50px,11vw,104px)}h3{font-size:clamp(31px,6.4vw,46px)}
+p{margin:0;max-width:62ch}
+section{padding:clamp(32px,6vw,72px) max(16px,calc(50vw - 560px))}
+.lead{font-size:19px;margin:10px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;margin-top:28px}
+.grid>article:last-child:nth-child(odd){grid-column:1/-1}
+article{background:var(--paper);color:var(--ink);padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+article svg{display:block;width:100%;overflow:visible;font:600 14px "Sofia Sans",sans-serif}
+article svg text{fill:var(--ink)}article svg .w{fill:#fff}article svg .m{fill:var(--mut);font-weight:400}
+.trik b{color:var(--bad)}
+.sw{display:flex;flex-wrap:wrap;border:2px solid var(--ink);align-self:flex-start}
+button,select{font:600 16px "Sofia Sans",sans-serif;color:var(--ink);background:none;border:0;min-height:44px;padding:0 14px;cursor:pointer;border-radius:0}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid #2a78d6;outline-offset:2px}
+.y{background:#ffd21f}.r{background:var(--bad);color:#fff}
+.k{background:#0c0505;color:#f6e9e6}
+.k article{--paper:#1c0f0e;--ink:#f6e9e6;--mut:#b9a5a1;--bad:#ff5a52;--g:#5d4a47;--P:#e0662a;--L:#4b93ea}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<section>
+<h1>Statistika je kurva</h1>
+<p class="lead">Svi brojevi na ovoj strani su tačni i svuda isti. Slike lažu, svaka gore od prethodne.</p>
+<style>
+#rank{position:relative;height:504px;margin-top:16px}
+#rank div{position:absolute;left:0;right:0;height:32px;display:grid;grid-template-columns:minmax(0,142px) minmax(0,1fr);gap:8px;align-items:center;transition:transform .7s cubic-bezier(.3,.8,.2,1);font-size:14px;line-height:1.05}
+#rank i{display:flex;align-items:center;height:27px;color:#fff;font-style:normal;font-weight:800;padding-left:7px;white-space:nowrap;transition:width .7s}
+#rank small{display:block;color:var(--mut);font-size:13px}
+.est{background-image:repeating-linear-gradient(135deg,#0000 0 7px,#ffffff38 7px 9px)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;font-size:15px;margin-top:10px}.key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+#rh{min-height:2em;margin-bottom:14px}
+</style>
+<h3 id="rh"></h3>
+<div class="sw" id="rs" role="group" aria-label="Poređaj po"></div>
+<div class="key"><span style="--c:var(--P)">Predsednički</span><span style="--c:var(--L)">Parlamentarni</span></div>
+<div id="rank"></div>
+<p class="trik"><b>Trik: izbor merila.</b> <span id="rt"></span></p>
+</section>
+<section class="y"><h2>Pokvareno</h2><p class="lead">Diramo osu. Brojevi ostaju napisani, ali ih niko ne čita.</p><div class="grid" id="g1"></div></section>
+<section class="r"><h2>Bezobrazno</h2><p class="lead">Diramo oblik i biramo šta se uopšte vidi.</p><div class="grid" id="g2"></div></section>
+<section class="k"><h2>Jezivo</h2><p class="lead">I dalje nijedan izmišljen broj.</p><div class="grid" id="g3"></div>
+<style>
+#mach{margin-top:24px;gap:18px}
+#mach h2{font-size:clamp(40px,8vw,72px)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.pick label{display:grid;gap:4px;font-weight:600}
+select{border:2px solid var(--ink);width:100%;background:var(--paper)}
+#mach ul{margin:0;padding-left:20px}
+#mh{color:var(--bad);min-height:2em}
+</style>
+<article id="mach"><h2>Mašina za laži</h2><p>Izaberi dva pobednika i kako hoćeš da se završi. Mašina od tačnih brojeva pravi sliku.</p>
+<div class="pick"><label>Levo<select id="ma"></select></label><label>Desno<select id="mb"></select></label></div>
+<div class="sw" id="ms" role="group" aria-label="Ishod"></div>
+<h3 id="mh" aria-live="polite"></h3><svg id="mv" height="300" role="img" aria-label="Lažni grafikon"></svg>
+<div class="trik"><b>Šta je mašina uradila:</b><ul id="mt"></ul></div></article>
+</section>
+<section>
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #ddd8d4;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}.src{color:var(--mut);font-size:15px;margin-top:8px}
+</style>
+<h2>Svi podaci</h2><p class="lead">Jedna tabela, iz nje je nacrtano sve iznad.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela podataka"><table><thead><tr><th>Pobednik</th><th>Izbori</th><th>Glasova</th><th>Od izašlih</th><th>Izašlo</th><th>Izlaznost</th><th>Od upisanih</th><th>Drugi</th><th>Glasova</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="src">Saičić (≈, šrafirano): procena Crte od 27. 12. 2026, nije konačan rezultat RIK-a. Izlaznost je izvedena iz te procene.</p>
+<p class="src">Oktobar 2026: konačni rezultati RIK-a. Stariji izbori: Vikipedija, nije ponovo provereno kod RIK-a.</p>
+<p class="src">Procenti su od svih koji su glasali, sa nevažećim listićima. Kod predsedničkih je prikazan krug u kom je izabran pobednik. „SNS“ i „DS“ su liste koje su te stranke predvodile, sa različitim partnerima iz godine u godinu.</p>
+</section>
+<script>
+{
+// ime, izbori, tip, glasovi pobednika, ukupno glasalo, izlaznost %, drugi, glasovi drugog, procena
+const D=[["SRS","2007.","L",1153453,4032803,60.6,"DS",915854],
+["Boris Tadić","2008, 2. krug","P",2304467,4580428,68.1,"Nikolić",2197155],
+["DS","2008.","L",1590200,4139384,61.4,"SRS",1219436],
+["SNS","2012.","L",940659,3910312,57.8,"DS",863294],
+["Tomislav Nikolić","2012, 2. krug","P",1552063,3132679,46.3,"Tadić",1481952],
+["SNS","2014.","L",1736920,3592375,53.1,"SPS",484607],
+["SNS","2016.","L",1823147,3778923,56.1,"SPS",413770],
+["Aleksandar Vučić","2017, 1. krug","P",2012788,3654014,54.3,"Janković",597728],
+["SNS","2020.","L",1953998,3218763,48.9,"SPS",334333],
+["Aleksandar Vučić","2022, 1. krug","P",2224914,3797612,58.6,"Ponoš",698538],
+["SNS","2022.","L",1635101,3806050,58.5,"Ujedinjeni za pobedu Srbije",520469],
+["SNS","2023.","L",1783701,3815007,58.8,"Srbija protiv nasilja",902450],
+["Studentska lista","okt 2026.","L",2354417,4441636,68.9,"Ujedinjena Srbija (SNS)",1731323],
+["Radomir Saičić","dec 2026, 1. krug","P",1800000,1800000/.837,33.3,"Dačić",197849,1]
+].map(([n,y,t,v,T,iz,s,sv,e])=>({n,y,t,v,T,iz,s,sv,e,pct:v/T*100,reg:v/T*iz,lead:v-sv,col:`var(--${t})`,yr:y.match(/\d{4}/)[0]}));
+const $=i=>document.getElementById(i),f=(x,d)=>x.toFixed(d).replace(".",","),mil=x=>f(x/1e6,2)+" mil.",pc=x=>f(x,1)+"%",
+ full=x=>Math.round(x).toString().replace(/\B(?=(\d{3})+$)/g,"."),q=d=>d.e?"≈":"",lerp=(a,b,k)=>a+(b-a)*k,
+ sn=d=>d===D[12]?"Studenti":d.n.split(" ").pop(),nm=d=>sn(d)+" "+d.yr+".",
+ V22=D[9],ST=D[12],SA=D[13],calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const M={pct:{l:"Procenat",u:pc,w:"procenat od izašlih"},v:{l:"Glasovi",u:mil,w:"broj glasova"},T:{l:"Izašlo ljudi",u:mil,w:"broj izašlih birača"},reg:{l:"Od svih upisanih",u:pc,w:"procenat od svih upisanih birača"},lead:{l:"Prednost",u:mil,w:"prednost nad drugim"}};
+// ---- 1. redosled
+const RH={pct:["Saičić je najubedljiviji pobednik od 2007.","Prvi po procentu, a na izbore je izašla samo trećina upisanih. Po broju glasova je sedmi, po izlaznosti poslednji."],
+v:["Niko nije dobio više glasova od Studentske liste","Ali Saičić, Vučić i SNS 2020. imali su veći procenat."],
+T:["Najviše ljudi izašlo je kad je pobedio Tadić","Tačno, ali 2,20 miliona njih glasalo je za Nikolića. SNS je ovde peti sa rezultatom od 24,1%."],
+reg:["Studentska lista osvojila je najveći deo biračkog tela","I ona i svi ostali pobednici: skoro dve trećine upisanih, ili više, nije glasalo za njih."],
+lead:["Niko nije pobedio sa većom razlikom nego SNS 2020.","Veći deo opozicije je te izbore bojkotovao, pa je drugi bio SPS. Saičić je ovde tik iza, i konačan rezultat može da ih zameni."]};
+$("rank").innerHTML=D.map(d=>`<div><span><b>${d.n}</b><small>${d.y}</small></span><span><i class="${d.e?"est":""}" style="background-color:${d.col}"></i></span></div>`).join("");
+$("rs").innerHTML=Object.keys(M).map(k=>`<button data-k="${k}">${M[k].l}</button>`).join("");
+const rank=k=>{const o=[...D].sort((a,b)=>b[k]-a[k]),mx=o[0][k];[...$("rank").children].forEach((r,i)=>{const d=D[i],b=r.querySelector("i");r.style.transform=`translateY(${o.indexOf(d)*36}px)`;b.style.width=d[k]/mx*100+"%";b.textContent="";
+ const s=q(d)+M[k].u(d[k]);b.textContent=s;b.style.color=d[k]/mx<.3?"var(--ink)":"#fff";b.style.paddingLeft=d[k]/mx<.3?"0":"7px";b.style.textIndent=d[k]/mx<.3?`${d[k]/mx*b.parentNode.clientWidth+6}px`:"0"});
+ $("rh").textContent=RH[k][0];$("rt").textContent=RH[k][1];for(const b of $("rs").children)b.setAttribute("aria-pressed",b.dataset.k===k)};
+$("rs").onclick=e=>{const b=e.target.closest("button");if(b)rank(b.dataset.k)};rank("pct");
+// ---- SVG pomoć
+const tx=(x,y,s,a="middle",c="")=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`,
+ rc=(x,y,w,h,c,o=1)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${c}" opacity="${o}"/>`,
+ hat=`<defs><pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="9" fill="#fff" opacity=".3"/></pattern></defs>`,
+ bar=(x,y,w,h,d)=>rc(x,y,w,h,d.col)+(d.e?rc(x,y,w,h,"url(#h)"):""),
+ ln=(a,b,c,d,s="var(--g)",w=1)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}"/>`;
+// dva stubića sa zasebnim osama: a,b=[d,vrednost,min,max]
+const pair=(W,H,a,b,u)=>{const t=34,bt=H-46,h=bt-t,bw=Math.min(110,W*.24);let s=hat;[a,b].forEach(([d,v,lo,hi],i)=>{const c=W*(i?.75:.27),ax=i?W/2+8:0,Y=z=>bt-(z-lo)/(hi-lo)*h;
+ for(let j=0;j<=4;j++){const z=lo+(hi-lo)*j/4;s+=ln(ax+44,Y(z),i?W:W/2-8,Y(z))+tx(ax+40,Y(z)+5,u(z),"end","m")}
+ s+=bar(c-bw/2+18,Y(v),bw,bt-Y(v),d)+tx(c+18,Y(v)-8,q(d)+(u===ax1?pc(v):mil(v)))+tx(c+18,H-24,nm(d))});return s};
+const ax1=z=>f(z,Math.abs(z-Math.round(z))>.05?1:0)+"%",ax2=z=>f(z/1e6,2);
+const sns=[3,5,6,8,10,11].map(i=>[D[i].yr,D[i].v]).concat([["2026",ST.sv]]);
+const line=(W,H,p,x0,x1,lo,hi,col,o,yrs)=>{const X=i=>x0+(x1-x0)*i/(p.length-1),Y=z=>H-46-(z-lo)/(hi-lo)*(H-90);return `<g opacity="${o}">`+ln(x0-8,H-46,x1+8,H-46,"var(--mut)")+`<path d="M${p.map((d,i)=>X(i)+" "+Y(d[1])).join("L")}" fill="none" stroke="${col}" stroke-width="7" stroke-linejoin="round"/>`+p.map((d,i)=>`<circle cx="${X(i)}" cy="${Y(d[1])}" r="6" fill="${col}"/>`+tx(X(i),Y(d[1])+((p[i-1]?p[i-1][1]>d[1]:1)&&(p[i+1]?p[i+1][1]>d[1]:1)?24:-14),f(d[1]/1e6,2))+tx(X(i),H-24,d[0],"middle","m")).join("")+"</g>"};
+const X=[
+{g:1,H:300,t:"Vučić 2022. i Saičić 2026: rame uz rame",k:"dve različite ose",p:"58,6% i 83,7% su iste visine jer leva osa ide do 70, a desna do 100.",d:(W,H,k)=>pair(W,H,[V22,V22.pct,0,lerp(70,100,k)],[SA,83.7,0,100],ax1)},
+{g:1,H:300,t:"Studentska lista pregazila Vučićev najbolji rezultat",k:"odsečena osa",p:"Osa počinje od 2,2 miliona. Razlika je 5,8%, a stubić je oko šest puta viši.",d:(W,H,k)=>{const lo=lerp(2.2e6,0,k),hi=lerp(2.36e6,2.4e6,k);return pair(W,H,[V22,V22.v,lo,hi],[ST,ST.v,lo,hi],ax2)}},
+{g:1,H:270,t:"Dve decenije, a ništa se nije promenilo",k:"preduga osa",p:"Osa ide do 40 miliona glasova, šest puta više nego što ima birača. Isti trik kao odsečena osa, samo obrnuto: razlike nestaju.",d:(W,H,k)=>{const hi=40e6*Math.pow(2.4/40,k),b=H-30,h=b-20,w=(W-46)/14;let s=hat;for(let j=0;j<=4;j++){const y=b-h*j/4;s+=ln(40,y,W,y)+tx(36,y+5,f(hi*j/4e6,hi>9e6?0:1),"end","m")}D.forEach((d,i)=>{const z=d.v/hi*h;s+=bar(44+i*w,b-z,w-3,z,d)});return s+tx(44,H-8,"2007.","start","m")+tx(W,H-8,"2026.","end","m")+tx(40,12,"glasovi pobednika, u milionima","start","m")}},
+{g:1,H:300,t:"SNS od 2012. do 2020: eksplozija",k:"rastu i širina i visina",p:"Glasova je 2,1 put više. Kutija je i viša i šira, pa joj je površina 4,3 puta veća.",d:(W,H,k)=>{const a=D[3],b=D[8],r=b.v/a.v,h=220,w=Math.min(190,W*.48),bt=H-46,box=(c,w,h,d)=>{const o=w*.16;return `<path d="M${c-w/2} ${bt-h}l${o} ${-o}h${w}l${-o} ${o}z" fill="${d.col}" opacity=".55"/><path d="M${c+w/2} ${bt}v${-h}l${o} ${-o}v${h}z" fill="${d.col}" opacity=".75"/>`+rc(c-w/2,bt-h,w,h,d.col)+rc(c-w*.22+o/2,bt-h-o/2-w*.018,w*.44,w*.036,"#16110f")+`<text x="${c}" y="${bt-h/2+5}" text-anchor="middle" class="w">${mil(d.v)}</text>`+tx(c,H-24,nm(d))};return box(W*.22,lerp(w/r,w*.6,k),h/r,a)+box(W*.66,lerp(w,w*.6,k),h,b)}},
+{g:2,H:250,t:"Oktobar 2026: SNS u prvom planu",k:"3D torta",p:"",d:(W,H,k,el)=>{const R=Math.min(W*.46,185),ry=lerp(.4,.62,k)*R*lerp(1,1,k),Rx=lerp(R,.62*R,k),z=lerp(.45,0,k)*R,cx=W/2,cy=lerp(ry+8,H/2-6,k),S=[[ST.sv/ST.T,"var(--P)","SNS",pc(ST.sv/ST.T*100)],[1-(ST.v+ST.sv)/ST.T,"var(--g)","",""],[ST.v/ST.T,"var(--L)","Studenti",pc(ST.pct)]];
+ let a=Math.PI/2-S[0][0]*Math.PI,s="",tot=Math.PI*Rx*ry+2*Rx*z,sh=0;S.forEach(([p,c,n,v],i)=>{const b=a+p*2*Math.PI,P=(t,dy=0)=>`${cx+Rx*Math.cos(t)} ${cy+ry*Math.sin(t)+dy}`;
+  const lo=Math.max(a,0),hi=Math.min(b,Math.PI),segs=[[a,b],[a-2*Math.PI,b-2*Math.PI]];let rim="";for(const [u,w] of segs){const l=Math.max(u,0),h=Math.min(w,Math.PI);if(h>l&&z>.5){rim+=`<path d="M${P(l)}A${Rx} ${ry} 0 0 1 ${P(h)}L${P(h,z)}A${Rx} ${ry} 0 0 0 ${P(l,z)}z" fill="${c}"/><path d="M${P(l)}A${Rx} ${ry} 0 0 1 ${P(h)}L${P(h,z)}A${Rx} ${ry} 0 0 0 ${P(l,z)}z" fill="#000" opacity=".28"/>`;if(!i)sh+=Rx*(Math.cos(l)-Math.cos(h))*z}}
+  if(!i)sh+=p*Math.PI*Rx*ry;const m=(a+b)/2;s+=rim+`<path d="M${cx} ${cy}L${P(a)}A${Rx} ${ry} 0 ${p>.5?1:0} 1 ${P(b)}z" fill="${c}" stroke="var(--paper)" stroke-width="1.5"/>`;if(n)s+=`<text class="w" text-anchor="middle" x="${cx+Rx*.6*Math.cos(m)}" y="${cy+ry*.6*Math.sin(m)}">${n}</text><text class="w" text-anchor="middle" x="${cx+Rx*.6*Math.cos(m)}" y="${cy+ry*.6*Math.sin(m)+17}">${v}</text>`;a=b});
+ if(!k)el.querySelector(".tp").textContent=`SNS ima 39,0% glasova, a zauzima ${f(sh/tot*100,0)}% obojene površine. Nagnuta je napred i dobila je celu debljinu torte. Sivo su ostale liste i nevažeći.`;return s}},
+{g:2,H:270,t:"SNS u slobodnom padu. SNS u usponu.",k:"biranje perioda",p:"Ista stranka, isti niz. Levo počinje od 2020, desno od 2022. Obe ose su još i odsečene.",d:(W,H,k)=>`<g opacity="${1-k}">`+tx(W*.24,16,"Slobodan pad")+tx(W*.76,16,"Uspon")+"</g>"+line(W,H,[sns[3],sns[4]],28,W*.44,1.52e6,2e6,"var(--bad)",1-k)+line(W,H,[sns[4],sns[5]],W*.56+14,W-28,1.58e6,1.8e6,"var(--L)",1-k)+(k?line(W,H,sns,20,W-20,0,2.1e6,"var(--L)",k):"")},
+{g:2,H:0,b:["Od izašlih","Od upisanih"],t:"Saičić jači od Vučića: 84 prema 59 od sto",t2:"Vučić jači od Saičića: 34 prema 28 od sto",k:"zamena imenioca",p:"Obe slike su tačne i nijedna nije „poštena“. Prva broji samo one koji su izašli, druga sve upisane birače.",hf:W=>Math.min(W/2-10,250)+34,d:(W,H,k)=>{const w=Math.min(W/2-10,250),c=w/10;let s="";[[SA,W/4],[V22,W*.75]].forEach(([d,m])=>{const n=Math.round(lerp(d.pct,d.reg,k));for(let i=0;i<100;i++)s+=`<circle cx="${m-w/2+c*(i%10+.5)}" cy="${c*(9-(i/10|0)+.5)}" r="${c*.38}" fill="${i<n?d.col:"var(--g)"}"/>`;s+=tx(m,w+24,`${nm(d)} ${q(d)}${n}/100`)});return s}},
+{g:3,H:320,t:"Krvoproliće: SNS od 2012. do 2020.",k:"obrnuta osa",p:"Nula je gore, pa svaki rast izgleda kao pad. SNS je u tom periodu udvostručio broj glasova.",d:(W,H,k)=>{const p=sns.slice(0,4),t=30,b=H-34,hi=2.1e6,h=b-t,Y=z=>lerp(t+z/hi*h,b-z/hi*h,k),x0=44,X=i=>x0+26+(W-x0-52)*i/3,base=Y(0),tl=[[x0,p[0][1]],...p.map((d,i)=>[X(i),d[1]]),[W,p[3][1]]];let s="";for(let j=0;j<=4;j++){const z=j*5e5;s+=ln(x0,Y(z),W,Y(z))+tx(x0-6,Y(z)+5,f(z/1e6,1),"end","m")}
+ s+=`<path d="M${x0} ${base}L${tl.map(([x,z])=>x+" "+Y(z)).join("L")}L${W} ${base}z" fill="#b3060e"/>`;for(let i=0;i<17;i++){const x=x0+8+(W-x0-16)*i/16,j=tl.findIndex(q=>q[0]>=x)||1,[u,v]=[tl[j-1],tl[j]],z=lerp(u[1],v[1],(x-u[0])/(v[0]-u[0]||1)),l=(1-k)*(6+(i*37%23)),w=3+(i*13%4);if(l>.5)s+=`<path d="M${x-w-3} ${Y(z)-5}Q${x-w} ${Y(z)} ${x-w} ${Y(z)+l}A${w} ${w} 0 0 0 ${x+w} ${Y(z)+l}Q${x+w} ${Y(z)} ${x+w+3} ${Y(z)-5}z" fill="#b3060e"/>`}
+ p.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d[1])}" r="5" fill="#fff"/><text class="w" text-anchor="middle" x="${X(i)}" y="${Y(d[1])-14}">${f(d[1]/1e6,2)}</text>`+tx(X(i),H-8,d[0],"middle","m")});return s}},
+{g:3,H:320,t:"11,6 miliona glasova za SNS",k:"sabiranje istih ljudi",p:"Sabrano je sedam parlamentarnih izbora, pa stubići mogu samo da rastu, čak i kad SNS gubi. Upisanih birača ima 6,45 miliona.",d:(W,H,k)=>{const b=H-34,h=b-26,hi=lerp(12e6,2e6,k),w=(W-44)/7;let c=0,s="";for(let j=0;j<=4;j++){const y=b-h*j/4;s+=ln(40,y,W,y)+tx(36,y+5,f(hi*j/4e6,1),"end","m")}sns.forEach((d,i)=>{const pr=c;c+=d[1];const B=lerp(pr,0,k),x=44+i*w,Y=z=>b-z/hi*h;s+=rc(x,Y(B),w-5,b-Y(B),"var(--L)",.45*(1-k))+rc(x,Y(B+d[1]),w-5,d[1]/hi*h,"var(--L)")+tx(x+w/2-2,Y(B+d[1])-7,f(lerp(c,d[1],k<.5?0:1)/1e6,k<.5?1:2))+tx(x+w/2-2,H-10,d[0],"middle","m")});return s}}];
+const draws=[];
+X.forEach((x,i)=>{const el=document.createElement("article");el.innerHTML=`<h3>${x.t}</h3><svg role="img" aria-label="${x.t}"></svg><div class="sw" role="group" aria-label="Prikaz">${(x.b||["Laž","Pošteno"]).map((b,j)=>`<button data-j="${j}" aria-pressed="${!j}">${b}</button>`).join("")}</div><p class="trik"><b>Trik: ${x.k}.</b> <span class="tp">${x.p}</span></p>`;$("g"+x.g).append(el);
+ const v=el.querySelector("svg"),h=el.querySelector("h3");let k=0,to=0,id=0;const draw=()=>{const W=v.clientWidth;if(!W)return;const H=x.hf?x.hf(W):x.H;v.setAttribute("height",H);v.innerHTML=x.d(W,H,k,el)};
+ el.onclick=e=>{const b=e.target.closest("button");if(!b)return;to=+b.dataset.j;for(const c of b.parentNode.children)c.setAttribute("aria-pressed",c===b);if(x.t2)h.textContent=to?x.t2:x.t;cancelAnimationFrame(id);const a=k,t0=performance.now(),st=t=>{const p=calm?1:Math.min(1,Math.max(0,(t-t0)/900));k=lerp(a,to,p*p*(3-2*p));draw();if(p<1)id=requestAnimationFrame(st)};id=requestAnimationFrame(st)};
+ draws.push(draw)});
+// ---- mašina
+const opt=D.map((d,i)=>`<option value="${i}">${d.n}, ${d.y}</option>`).join("");$("ma").innerHTML=$("mb").innerHTML=opt;$("ma").value=9;$("mb").value=13;let out=0;
+$("ms").innerHTML=["Levi gazi","Nerešeno","Desni gazi"].map((s,i)=>`<button data-i="${i}">${s}</button>`).join("");
+const mach=()=>{const a=D[$("ma").value],b=D[$("mb").value],W=$("mv").clientWidth,H=300;for(const c of $("ms").children)c.setAttribute("aria-pressed",+c.dataset.i===out);
+ if(!W)return;if(a===b){$("mh").textContent="Izaberi dva različita pobednika";$("mv").innerHTML="";$("mt").innerHTML="";return}
+ const T=[],u=k=>/pct|reg/.test(k),t=36,bt=H-46,h=bt-t,bw=Math.min(150,W*.3);let k,ha,hb,ti;
+ if(out===1){k=Object.keys(M).slice(0,2).sort((x,y)=>Math.abs(Math.log(a[x]/b[x]))-Math.abs(Math.log(a[y]/b[y])))[0];ha=hb=.8;ti=`${nm(a)} i ${nm(b)} potpuno izjednačeni`;
+  T.push(`Merilo: ${M[k].w}, jer su tu najbliži.`,`Svaki stubić ima svoju osu. Leva ide do ${M[k].u(a[k]/.8)}, desna do ${M[k].u(b[k]/.8)}`.replace(/\.?$/,"."),"Ose nisu nacrtane, da ne kvare utisak.")}
+ else{const [x,y]=out?[b,a]:[a,b];k=Object.keys(M).sort((p,r)=>x[r]/y[r]-x[p]/y[p])[0];ti=`${nm(x)} gazi: ${nm(y)} do nogu potučen`;let hx,hy;
+  if(x[k]>y[k]*1.0005){const lo=Math.max(0,(y[k]-.07*x[k])/.93);hx=.94;hy=.94*(y[k]-lo)/(x[k]-lo);T.push(`Od pet merila izabrano je ono koje pobedniku sa slike najviše odgovara: ${M[k].w}.`);if(lo)T.push(`Osa počinje od ${M[k].u(lo)}`.replace(/\.?$/,".")+` Stvarni odnos je ${f(x[k]/y[k],2)} prema 1, na slici ${f(hx/hy,0)} prema 1.`);if(k==="T")T.push("Broje se svi koji su izašli, i oni koji su glasali protiv njega.")}
+  else{const hi=y[k]+(y[k]-x[k])*.08;hx=.94;hy=.94*(hi-y[k])/(hi-x[k]);T.push(`${nm(x)} gubi po svih pet merila, pa je osa okrenuta naopako: viši stubić znači manji broj.`,`Merilo: ${M[k].w}, jer je tu zaostatak najmanji.`)}
+  [ha,hb]=out?[hy,hx]:[hx,hy]}
+ $("mh").textContent=ti;$("mt").innerHTML=T.map(s=>`<li>${s}</li>`).join("");$("mv").innerHTML=hat+ln(0,bt,W,bt,"var(--mut)")+[[a,ha,W*.27],[b,hb,W*.73]].map(([d,z,c])=>bar(c-bw/2,bt-z*h,bw,z*h,d)+tx(c,bt-z*h-9,q(d)+M[k].u(d[k]))+tx(c,H-24,nm(d))).join("")+tx(W/2,H-3,M[k].w,"middle","m")};
+$("ma").onchange=$("mb").onchange=mach;$("ms").onclick=e=>{const b=e.target.closest("button");if(b){out=+b.dataset.i;mach()}};
+$("tb").innerHTML=D.map(d=>`<tr><td>${d.n}</td><td>${d.y}</td>${[d.e?"≈1,80 mil.":full(d.v),q(d)+pc(d.pct),d.e?"≈2,15 mil.":full(d.T),d.e?"≈33%":pc(d.iz),q(d)+pc(d.reg)].map(s=>`<td>${s}</td>`).join("")}<td>${d.s}</td><td>${d.e?"≈0,20 mil.":full(d.sv)}</td></tr>`).join("");
+const all=()=>{draws.forEach(d=>d());mach()};let lw=0;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;all()}});ro.observe(document.body);all();
+}
+</script></body></html>
