@@ -2,6 +2,7 @@
 <html lang="sr-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Statistika je kurva</title>
 <meta name="claude:search" content="Interaktivna stranica koja istim, tačnim rezultatima izbora u Srbiji 2007–2026. crta sve bezobraznije grafikone. Svaki ima prekidač između lažne i poštene slike i objašnjenje trika. Na kraju je mašina koja od bilo koja dva izbora pravi pobedu, poraz ili nerešeno. How to lie with statistics, misleading charts.">
+<meta name="description" content="Svi brojevi su tačni. Slike lažu. Rezultati izbora u Srbiji 2007–2026. na sve bezobraznije načine.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#16110f;--paper:#fff;--P:#c94f14;--L:#2a78d6;--g:#ccd2d9;--mut:#5a5552;--bad:#d4141c}
@@ -66,41 +67,43 @@ select{border:2px solid var(--ink);width:100%;background:var(--paper)}
 <section>
 <style>
 table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #ddd8d4;white-space:nowrap}th:first-child,td:first-child{text-align:left}
-.scroll{overflow-x:auto}.src{color:var(--mut);font-size:15px;margin-top:8px}
+.scroll{overflow-x:auto}.src a,td a{color:#1f5fb0}td a{display:inline-block;padding:6px 0}.src{color:var(--mut);font-size:15px;margin-top:8px}
 </style>
 <h2>Svi podaci</h2><p class="lead">Jedna tabela, iz nje je nacrtano sve iznad.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Tabela podataka"><table><thead><tr><th>Pobednik</th><th>Izbori</th><th>Glasova</th><th>Od izašlih</th><th>Izašlo</th><th>Izlaznost</th><th>Od upisanih</th><th>Drugi</th><th>Glasova</th></tr></thead><tbody id="tb"></tbody></table></div>
-<p class="src">Saičić (≈, šrafirano): procena Crte od 27. 12. 2026, nije konačan rezultat RIK-a. Izlaznost je izvedena iz te procene.</p>
-<p class="src">Oktobar 2026: konačni rezultati RIK-a. Stariji izbori: Vikipedija, nije ponovo provereno kod RIK-a.</p>
-<p class="src">Procenti su od svih koji su glasali, sa nevažećim listićima. Kod predsedničkih je prikazan krug u kom je izabran pobednik. „SNS“ i „DS“ su liste koje su te stranke predvodile, sa različitim partnerima iz godine u godinu.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela podataka"><table><thead><tr><th>Pobednik</th><th>Izbori</th><th>Glasova</th><th>Od izašlih</th><th>Glasalo</th><th>Upisano</th><th>Izlaznost</th><th>Od upisanih</th><th>Drugi</th><th>Glasova</th><th>Izvor</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="src"><b>RIK</b>: izveštaj Republičke izborne komisije. <b>RZS/RIK</b>: publikacija Republičkog zavoda za statistiku, objavljena u arhivi RIK-a. <b>Prepis RIK</b>: za 2017. i 2020. RIK rezultate nudi samo kao Word i Excel fajlove, pa je link ka prepisu izveštaja u „Vremenu“.</p>
+<p class="src"><b>Procena Crte</b>: Saičić (≈, šrafirano), 27. 12. 2026. Nije konačan rezultat RIK-a. Broj glasalih i izlaznost su izvedeni iz procene i broja upisanih iz oktobra 2026.</p>
+<p class="src">Procenti su od svih koji su glasali, sa nevažećim listićima, kako računa i RIK. Izlaznost je broj izašlih podeljen brojem upisanih. Kod predsedničkih je prikazan krug u kom je izabran pobednik. „SNS“ i „DS“ su liste koje su te stranke predvodile, sa različitim partnerima iz godine u godinu.</p>
+<p class="src">Kod i podaci: <a href="https://github.com/iglaaa42/statistika-je-kurva">github.com/iglaaa42/statistika-je-kurva</a></p>
 </section>
 <script>
 {
-// ime, izbori, tip, glasovi pobednika, ukupno glasalo, izlaznost %, drugi, glasovi drugog, procena
-const D=[["SRS","2007.","L",1153453,4032803,60.6,"DS",915854],
-["Boris Tadić","2008, 2. krug","P",2304467,4580428,68.1,"Nikolić",2197155],
-["DS","2008.","L",1590200,4139384,61.4,"SRS",1219436],
-["SNS","2012.","L",940659,3910312,57.8,"DS",863294],
-["Tomislav Nikolić","2012, 2. krug","P",1552063,3132679,46.3,"Tadić",1481952],
-["SNS","2014.","L",1736920,3592375,53.1,"SPS",484607],
-["SNS","2016.","L",1823147,3778923,56.1,"SPS",413770],
-["Aleksandar Vučić","2017, 1. krug","P",2012788,3654014,54.3,"Janković",597728],
-["SNS","2020.","L",1953998,3218763,48.9,"SPS",334333],
-["Aleksandar Vučić","2022, 1. krug","P",2224914,3797612,58.6,"Ponoš",698538],
-["SNS","2022.","L",1635101,3806050,58.5,"Ujedinjeni za pobedu Srbije",520469],
-["SNS","2023.","L",1783701,3815007,58.8,"Srbija protiv nasilja",902450],
-["Studentska lista","okt 2026.","L",2354417,4441636,68.9,"Ujedinjena Srbija (SNS)",1731323],
-["Radomir Saičić","dec 2026, 1. krug","P",1800000,1800000/.837,33.3,"Dačić",197849,1]
-].map(([n,y,t,v,T,iz,s,sv,e])=>({n,y,t,v,T,iz,s,sv,e,pct:v/T*100,reg:v/T*iz,lead:v-sv,col:`var(--${t})`,yr:y.match(/\d{4}/)[0]}));
+// Izvor i napomena za svaki red: IZVORI.md. Iste brojeve ima podaci.csv.
+// ime, izbori, tip, glasovi pobednika, upisano, izašlo, glasalo, nevažećih, važećih, drugi, glasovi drugog, izvor, vrsta izvora, procena
+const D=[["SRS","2007.","L",1153453,6653851,4033586,4033586,65468,3967335,"DS",915854,"https://arhiva.rik.parlament.gov.rs/doc/arhiva/poslanici/2007/4.%20publikacija%202007%20np%20rzs.pdf","RZS/RIK"],
+["Boris Tadić","2008, 2. krug","P",2304467,6723762,4581270,4580428,78806,4501622,"Nikolić",2197155,"https://arhiva.rik.parlament.gov.rs/doc/arhiva/predsednik/2008/5.%202008%20publikacija%20rzs.compressed.pdf","RZS/RIK"],
+["DS","2008.","L",1590200,6749688,4141176,4141176,88148,4051236,"SRS",1219436,"https://arhiva.rik.parlament.gov.rs/doc/arhiva/poslanici/2008/3.%20publikacija%202008%20np%20rzs.pdf","RZS/RIK"],
+["SNS","2012.","L",940659,6770013,3912904,3912904,170995,3739317,"DS",863294,"https://arhiva.rik.parlament.gov.rs/doc/arhiva/poslanici/2012/3.%202012%20np%20rzs.pdf","RZS/RIK"],
+["Tomislav Nikolić","2012, 2. krug","P",1552063,6771479,3133682,3132679,98664,3034015,"Tadić",1481952,"https://arhiva.rik.parlament.gov.rs/doc/arhiva/predsednik/2012/5.%202012%20publikacija%20rzs.compressed.pdf","RZS/RIK"],
+["SNS","2014.","L",1736920,6765998,3592375,3592375,114001,3476716,"SPS",484607,"https://arhiva.rik.parlament.gov.rs/doc/arhiva/poslanici/2014/3.%20Publikacija%20statistike%202014%20np%20rzs.pdf","RZS/RIK"],
+["SNS","2016.","L",1823147,6739441,3778923,3778923,107906,3667915,"SPS",413770,"https://arhiva.rik.parlament.gov.rs/doc/izbori-2016/rezultati/1.%20Zbirni_rezultati.pdf","RIK"],
+["Aleksandar Vučić","2017, 1. krug","P",2012788,6724949,3655365,3654014,60378,3593636,"Janković",597728,"https://vreme.com/projekat/zvanicni-rezultati-predsednickih-izbora-2017/","Prepis RIK"],
+["SNS","2020.","L",1953998,6584376,3221908,3221908,118155,3100608,"SPS",334333,"https://vreme.com/projekat/izborne-liste-za-republicke-parlamentarne-izbore-2020/","Prepis RIK"],
+["Aleksandar Vučić","2022, 1. krug","P",2224914,6502307,3811585,3797612,89933,3707679,"Ponoš",698538,"https://www.rik.parlament.gov.rs/vest/sr/317359/70-sednica-republicke-izborne-komisije.php","RIK"],
+["SNS","2022.","L",1635101,6502307,3810559,3806050,112722,3693328,"Ujedinjeni za pobedu Srbije",520469,"https://www.rik.parlament.gov.rs/vest/sr/324925/79-sednica-republicke-izborne-komisije.php","RIK"],
+["SNS","2023.","L",1783701,6500666,3820746,3815007,104029,3710978,"Srbija protiv nasilja",902450,"https://www.rik.parlament.gov.rs/vest/sr/564488/51-sednica-republicke-izborne-komisije.php","RIK"],
+["Studentska lista","okt 2026.","L",2354417,6451292,4444310,4441636,56571,4385065,"Ujedinjena Srbija (SNS)",1731323,"https://www.rik.parlament.gov.rs/vest/sr/822434/75-sednica-republicke-izborne-komisije.php","RIK"],
+["Radomir Saičić","dec 2026, 1. krug","P",1800000,6451292,1800000/.837,1800000/.837,null,null,"Dačić",1800000/.837*.092,"https://vreme.com/izbori-2026/crta-radomir-saicic-novi-predsednik-srbije-osvojio-837-odsto-glasova/","Procena Crte",1]
+].map(([n,y,t,v,U,I,T,nv,vz,s,sv,src,sk,e])=>({n,y,t,v,U,I,T,nv,vz,iz:I/U*100,s,sv,src,sk,e,pct:v/T*100,reg:v/U*100,lead:v-sv,col:`var(--${t})`,yr:y.match(/\d{4}/)[0]}));
 const $=i=>document.getElementById(i),f=(x,d)=>x.toFixed(d).replace(".",","),mil=x=>f(x/1e6,2)+" mil.",pc=x=>f(x,1)+"%",
  full=x=>Math.round(x).toString().replace(/\B(?=(\d{3})+$)/g,"."),q=d=>d.e?"≈":"",lerp=(a,b,k)=>a+(b-a)*k,
  sn=d=>d===D[12]?"Studenti":d.n.split(" ").pop(),nm=d=>sn(d)+" "+d.yr+".",
  V22=D[9],ST=D[12],SA=D[13],calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const M={pct:{l:"Procenat",u:pc,w:"procenat od izašlih"},v:{l:"Glasovi",u:mil,w:"broj glasova"},T:{l:"Izašlo ljudi",u:mil,w:"broj izašlih birača"},reg:{l:"Od svih upisanih",u:pc,w:"procenat od svih upisanih birača"},lead:{l:"Prednost",u:mil,w:"prednost nad drugim"}};
+const M={pct:{l:"Procenat",u:pc,w:"procenat od izašlih"},v:{l:"Glasovi",u:mil,w:"broj glasova"},T:{l:"Glasalo ljudi",u:mil,w:"ukupan broj ljudi koji su glasali"},reg:{l:"Od svih upisanih",u:pc,w:"procenat od svih upisanih birača"},lead:{l:"Prednost",u:mil,w:"prednost nad drugim"}};
 // ---- 1. redosled
 const RH={pct:["Saičić je najubedljiviji pobednik od 2007.","Prvi po procentu, a na izbore je izašla samo trećina upisanih. Po broju glasova je sedmi, po izlaznosti poslednji."],
 v:["Niko nije dobio više glasova od Studentske liste","Ali Saičić, Vučić i SNS 2020. imali su veći procenat."],
-T:["Najviše ljudi izašlo je kad je pobedio Tadić","Tačno, ali 2,20 miliona njih glasalo je za Nikolića. SNS je ovde peti sa rezultatom od 24,1%."],
+T:["Najviše ljudi izašlo je kad je pobedio Tadić","Tačno, ali 2,20 miliona njih glasalo je za Nikolića. SNS je ovde peti sa rezultatom od 24,0%."],
 reg:["Studentska lista osvojila je najveći deo biračkog tela","I ona i svi ostali pobednici: skoro dve trećine upisanih, ili više, nije glasalo za njih."],
 lead:["Niko nije pobedio sa većom razlikom nego SNS 2020.","Veći deo opozicije je te izbore bojkotovao, pa je drugi bio SPS. Saičić je ovde tik iza, i konačan rezultat može da ih zameni."]};
 $("rank").innerHTML=D.map(d=>`<div><span><b>${d.n}</b><small>${d.y}</small></span><span><i class="${d.e?"est":""}" style="background-color:${d.col}"></i></span></div>`).join("");
@@ -152,12 +155,12 @@ const mach=()=>{const a=D[$("ma").value],b=D[$("mb").value],W=$("mv").clientWidt
  if(out===1){k=Object.keys(M).slice(0,2).sort((x,y)=>Math.abs(Math.log(a[x]/b[x]))-Math.abs(Math.log(a[y]/b[y])))[0];ha=hb=.8;ti=`${nm(a)} i ${nm(b)} potpuno izjednačeni`;
   T.push(`Merilo: ${M[k].w}, jer su tu najbliži.`,`Svaki stubić ima svoju osu. Leva ide do ${M[k].u(a[k]/.8)}, desna do ${M[k].u(b[k]/.8)}`.replace(/\.?$/,"."),"Ose nisu nacrtane, da ne kvare utisak.")}
  else{const [x,y]=out?[b,a]:[a,b];k=Object.keys(M).sort((p,r)=>x[r]/y[r]-x[p]/y[p])[0];ti=`${nm(x)} gazi: ${nm(y)} do nogu potučen`;let hx,hy;
-  if(x[k]>y[k]*1.0005){const lo=Math.max(0,(y[k]-.07*x[k])/.93);hx=.94;hy=.94*(y[k]-lo)/(x[k]-lo);T.push(`Od pet merila izabrano je ono koje pobedniku sa slike najviše odgovara: ${M[k].w}.`);if(lo)T.push(`Osa počinje od ${M[k].u(lo)}`.replace(/\.?$/,".")+` Stvarni odnos je ${f(x[k]/y[k],2)} prema 1, na slici ${f(hx/hy,0)} prema 1.`);if(k==="T")T.push("Broje se svi koji su izašli, i oni koji su glasali protiv njega.")}
+  if(x[k]>y[k]*1.0005){const lo=Math.max(0,(y[k]-.07*x[k])/.93);hx=.94;hy=.94*(y[k]-lo)/(x[k]-lo);T.push(`Od pet merila izabrano je ono koje pobedniku sa slike najviše odgovara: ${M[k].w}.`);if(lo)T.push(`Osa počinje od ${M[k].u(lo)}`.replace(/\.?$/,".")+` Stvarni odnos je ${f(x[k]/y[k],2)} prema 1, na slici ${f(hx/hy,0)} prema 1.`);if(k==="T")T.push("Broje se svi koji su glasali, i oni koji su glasali protiv njega.")}
   else{const hi=y[k]+(y[k]-x[k])*.08;hx=.94;hy=.94*(hi-y[k])/(hi-x[k]);T.push(`${nm(x)} gubi po svih pet merila, pa je osa okrenuta naopako: viši stubić znači manji broj.`,`Merilo: ${M[k].w}, jer je tu zaostatak najmanji.`)}
   [ha,hb]=out?[hy,hx]:[hx,hy]}
  $("mh").textContent=ti;$("mt").innerHTML=T.map(s=>`<li>${s}</li>`).join("");$("mv").innerHTML=hat+ln(0,bt,W,bt,"var(--mut)")+[[a,ha,W*.27],[b,hb,W*.73]].map(([d,z,c])=>bar(c-bw/2,bt-z*h,bw,z*h,d)+tx(c,bt-z*h-9,q(d)+M[k].u(d[k]))+tx(c,H-24,nm(d))).join("")+tx(W/2,H-3,M[k].w,"middle","m")};
 $("ma").onchange=$("mb").onchange=mach;$("ms").onclick=e=>{const b=e.target.closest("button");if(b){out=+b.dataset.i;mach()}};
-$("tb").innerHTML=D.map(d=>`<tr><td>${d.n}</td><td>${d.y}</td>${[d.e?"≈1,80 mil.":full(d.v),q(d)+pc(d.pct),d.e?"≈2,15 mil.":full(d.T),d.e?"≈33%":pc(d.iz),q(d)+pc(d.reg)].map(s=>`<td>${s}</td>`).join("")}<td>${d.s}</td><td>${d.e?"≈0,20 mil.":full(d.sv)}</td></tr>`).join("");
+$("tb").innerHTML=D.map(d=>`<tr><td>${d.n}</td><td>${d.y}</td>${[d.e?"≈1,80 mil.":full(d.v),q(d)+pc(d.pct),d.e?"≈2,15 mil.":full(d.T),d.e?"≈6,45 mil.":full(d.U),d.e?"≈33%":pc(d.iz),q(d)+pc(d.reg)].map(s=>`<td>${s}</td>`).join("")}<td>${d.s}</td><td>${d.e?"≈0,20 mil.":full(d.sv)}</td><td><a href="${d.src}">${d.sk}</a></td></tr>`).join("");
 const all=()=>{draws.forEach(d=>d());mach()};let lw=0;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;all()}});ro.observe(document.body);all();
 }
 </script></body></html>
